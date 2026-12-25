@@ -1,5 +1,7 @@
 # deepseek-taskbar-pet
 
+**日本語** | [简体中文](README_cn.md)
+
 Codex と DeepSeek Harness（dsh）の作業の様子を、タスクバーから出てくるキャラクターと吹き出しで知らせる Windows の常駐アプリ。ふだんは頭の先だけを出している。片方だけでも、両方同時でも使える。
 
 | 状態 | Codex のフック | dsh のきっかけ | 表示 |
@@ -25,7 +27,9 @@ Codex と DeepSeek Harness（dsh）の作業の様子を、タスクバーから
 
 ## インストール
 
-`DeepSeekTaskbarPet-Setup-<版>.exe` を実行し、日本語か簡体字中国語を選ぶ。管理者の権限も .NET も要らない。`~\.ds-taskbar-pet` に入り、選んだアプリ（Codex・dsh）に通知の設定が登録される。Windows へのサインイン時に起動するかも選べる。
+[Releases](https://github.com/swirhen/deepseek-taskbar-pet/releases/latest) から `DeepSeekTaskbarPet-Setup-<版>.exe` をダウンロードして実行し、日本語か簡体字中国語を選ぶ。64 ビット版の Windows 10（1809 以降）か Windows 11 で動く。管理者の権限も .NET も要らない。`~\.ds-taskbar-pet` に入り、選んだアプリ（Codex・dsh）に通知の設定が登録される。Windows へのサインイン時に起動するかも選べる。
+
+署名がないため、実行するときに Windows の警告が出ることがある。
 
 Codex は、フックの内容を確かめて承認するまで動かない。dsh は、動いていれば再起動する。
 
@@ -98,3 +102,7 @@ Codex のフック（`curl.exe`）と dsh のプラグイン（`dsh\taskbar-pet.
 - 承認待ちは `approval/request` と `user-questions/request` に割り込んで調べる。回答には関わらない。0.5 秒以内に決まったものは表示しない。
 - 子エージェントの開始と完了は表示しない。子エージェントの承認待ちは、親のスレッドの承認待ちとして表示する。
 - dsh 0.3.0-rc.4 と 0.4.0-alpha.1 の headless プロファイルで動作を確かめた。
+
+## ライセンス
+
+[MIT License](LICENSE)。`installer\ChineseSimplified.isl` は Inno Setup の配布元のファイルで、その条件に従う。
