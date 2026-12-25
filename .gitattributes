@@ -1,0 +1,4 @@
+# 配布物に入る設定ファイルやスクリプトの改行を、どの環境で作っても同じにする
+* text=auto eol=lf
+*.png binary
+*.ico binary

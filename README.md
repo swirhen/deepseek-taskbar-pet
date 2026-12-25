@@ -78,6 +78,21 @@ powershell -ExecutionPolicy Bypass -File .\install-dsh.ps1     # dsh
 
 版は `DeepSeekTaskbarPet.csproj` の `Version` で決まる。`dsh\taskbar-pet.mjs` や登録用のスクリプトを変えたときも、インストーラーを作り直して入れ直す。
 
+### リリース
+
+1. `DeepSeekTaskbarPet.csproj` の `Version` を上げる
+2. リリースの説明を `release-notes/v<版>.md` に書く。書かなければ、GitHub が変更の一覧から作る
+3. コミットして push し、同じ版のタグを push する
+
+```powershell
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+GitHub Actions がインストーラーを作り、説明と SHA-256 を付けてリリースする。タグと `Version` が違うときは、リリースせずに失敗する。Actions の画面から手動で動かすと、リリースせずにインストーラーだけを作る。
+
+### 言語を足す
+
 言語を足すときは、`src\Texts.cs`、`settings.json_<言語>`、`installer\setup.iss`、2 つの登録用スクリプトの文に加える。`installer\ChineseSimplified.isl` は Inno Setup の配布元にある簡体字の訳。
 
 ## 仕組み

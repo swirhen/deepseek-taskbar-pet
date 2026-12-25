@@ -78,6 +78,21 @@ powershell -ExecutionPolicy Bypass -File .\install-dsh.ps1     # dsh
 
 版本号由 `DeepSeekTaskbarPet.csproj` 中的 `Version` 决定。修改 `dsh\taskbar-pet.mjs` 或登记脚本后，也需要重新生成安装程序并重新安装。
 
+### 发布
+
+1. 提高 `DeepSeekTaskbarPet.csproj` 中的 `Version`
+2. 把发布说明写在 `release-notes/v<版本>.md` 中。如果不写，GitHub 会根据变更列表自动生成
+3. 提交并推送，然后推送相同版本的标签
+
+```powershell
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+GitHub Actions 会生成安装程序，并附上说明和 SHA-256 进行发布。如果标签与 `Version` 不一致，则会失败而不发布。在 Actions 页面手动运行时，只生成安装程序，不会发布。
+
+### 添加语言
+
 要添加语言时，请修改 `src\Texts.cs`、`settings.json_<语言>`、`installer\setup.iss` 以及两个登记脚本中的文字。`installer\ChineseSimplified.isl` 是 Inno Setup 官方仓库中的简体中文翻译。
 
 ## 工作原理
