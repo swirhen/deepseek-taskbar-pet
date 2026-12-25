@@ -1,0 +1,8 @@
+<Project>
+  <!-- OneDrive で同期しないよう、ビルドの中間ファイルと出力は一時フォルダに置く -->
+  <PropertyGroup>
+    <PetBuild>$([System.IO.Path]::GetTempPath())ds-taskbar-pet-build\</PetBuild>
+    <BaseIntermediateOutputPath>$(PetBuild)obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(PetBuild)bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

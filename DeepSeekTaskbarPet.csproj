@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DeepSeekTaskbarPet</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>assets\pet.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>ja;zh-Hans</SatelliteResourceLanguages>
+    <Version>1.0.0</Version>
+    <!-- 高 DPI の指定は WPF 側に合わせてマニフェストで行う -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="assets\pet.ico" />
+    <Content Include="assets\pet.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="settings.json_*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

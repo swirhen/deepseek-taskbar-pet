@@ -1,0 +1,17 @@
+<Window x:Class="DeepSeekTaskbarPet.CharacterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DeepSeek Taskbar Pet" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" Focusable="False" Cursor="Hand">
+    <!-- ウインドウの下端がタスクバーの上端。画像を下へずらすと、はみ出た部分が描かれず隠れて見える -->
+    <Grid x:Name="Root">
+        <Image x:Name="Picture" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.RenderTransform>
+                <TranslateTransform x:Name="Slide" />
+            </Image.RenderTransform>
+        </Image>
+        <!-- 見えている部分が小さいときに、すき間もクリックできるようにする（ほぼ透明） -->
+        <Rectangle x:Name="HitPad" Fill="#01FFFFFF" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed" />
+    </Grid>
+</Window>
