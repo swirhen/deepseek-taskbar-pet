@@ -27,12 +27,35 @@
   "workingIntervalSeconds": 30,
   "workingBubbleSeconds": 6,
 
+  // 是否对输入中（Codex 或 DeepSeek Harness 应用的输入框里有尚未发送的文字时）的文字作出反应
+  // 也可以用右键菜单的“对输入中的文字作出反应”切换
+  "typingEnabled": true,
+
+  // 变为输入中之后，隔几秒说第一句台词。脸会立即露出。设为 0 时，台词也会立即说出
+  "typingDelaySeconds": 6,
+
+  // 输入中每隔几秒说一次台词，每次显示几秒。间隔设为 0 时也不会作出反应
+  "typingIntervalSeconds": 30,
+  "typingBubbleSeconds": 6,
+
+  // 输入中，以及被点击后只露出一半时的比例（1 为全身）
+  "typingPeek": 0.72,
+
   // 超过这个时间没有收到任何通知，就视为已结束并躲起来（分钟）
   "staleMinutes": 60,
 
   // 台词。每个场景随机选一句。\n 表示换行
   // {title} 会替换为会话标题。还没有标题时，不会选用包含 {title} 的台词
   "lines": {
+    // 输入中（不能使用 {title}）
+    "typing": [
+      "慢慢写。\n我等着呢",
+      "会交给我什么工作呢",
+      "……还不发送吗？",
+      "还没写完哦",
+      "嗯嗯……",
+      "盯……"
+    ],
     // 开始
     "start": [
       "好的，这就开始",

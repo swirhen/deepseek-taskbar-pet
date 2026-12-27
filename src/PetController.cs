@@ -12,7 +12,7 @@ public sealed class PetController
     private readonly BubbleWindow _bubble = new();
     private readonly Dictionary<string, string> _lastLine = [];
 
-    // 開始・完了・クリックの表示を終える、吹き出しを消す、作業中のセリフを言う、終わったスレッドを片づける
+    // 開始・完了・クリックの表示を終える、吹き出しを消す、作業中と入力中のセリフを言う、終わったスレッドを片づける
     private readonly DispatcherTimer _moment = new(), _bubbleOff = new(), _chatter = new();
     private readonly DispatcherTimer _cleanup = new() { Interval = TimeSpan.FromSeconds(5) };
     // 画面の構成と全画面表示の変化を見張る
@@ -21,8 +21,18 @@ public sealed class PetController
     private Desk _desk;
     private double _dragFrom;
     private bool _clicked;
+    private bool _typing;
+    // 入力中になってから、まだセリフを言っていない
+    private bool _typingUnspoken;
+    private DateTime _typingSince;
 
     private Settings S => _store.Current;
+
+    /// <summary>ほかに知らせることがなく、入力欄に送信していない文字があるか。</summary>
+    private bool Typing => _typing && S.WatchesTyping && _tracker.Overall == Overall.Idle;
+
+    /// <summary>入力中の最初のセリフを言うまでの、残りの秒数。</summary>
+    private double TypingWait => S.TypingDelaySeconds - (DateTime.UtcNow - _typingSince).TotalSeconds;
 
     /// <summary>右クリックされたとき、キャラクターのウインドウを渡して呼ばれる。</summary>
     public event Action<IntPtr>? MenuRequested;
@@ -65,11 +75,36 @@ public sealed class PetController
         if (_store.SetLanguage(language) && !_moment.IsEnabled) Settle(speak: false);
     }
 
+    /// <summary>入力欄に、送信していない文字があるかどうかが変わった。</summary>
+    public void SetTyping(bool typing)
+    {
+        _typing = _typingUnspoken = typing;
+        _typingSince = DateTime.UtcNow;
+        // ほかの表示が出ている間は、それが終わってから話す
+        if (!_moment.IsEnabled && _tracker.Overall == Overall.Idle) Settle();
+    }
+
+    /// <summary>入力中の文字に反応させるかを切り替え、すぐに姿を合わせる。</summary>
+    public void ToggleTyping()
+    {
+        _store.SaveTypingEnabled(!S.TypingEnabled);
+        if (!_moment.IsEnabled && _tracker.Overall == Overall.Idle) Settle(speak: false);
+    }
+
+    /// <summary>入力中の表示を試す。</summary>
+    public void TryTyping()
+    {
+        _store.Refresh();
+        Moment("typing", null, S.TypingBubbleSeconds, S.TypingPeek);
+    }
+
     private void Click()
     {
         _store.Refresh();
-        var hidden = !_moment.IsEnabled && _tracker.Overall == Overall.Idle;
-        Moment(hidden ? "clickHidden" : "clickShown", _tracker.Current, S.ClickSeconds, hidden ? 1 : _character.Shown);
+        var hidden = !_moment.IsEnabled && _tracker.Overall == Overall.Idle && !Typing;
+        // 出てくるときは半分か全身のどちらか。出ている間は、引っ込むまで同じ割合のままにする
+        var visible = !hidden ? _character.Shown : Random.Shared.Next(2) == 0 ? S.TypingPeek : 1;
+        Moment(hidden ? "clickHidden" : "clickShown", _tracker.Current, S.ClickSeconds, visible);
         _clicked = true;
     }
 
@@ -92,7 +127,7 @@ public sealed class PetController
         UpdateSuppression();
     }
 
-    /// <summary>全画面表示の間は、待機中と作業中の姿を隠す。開始・承認待ち・完了は知らせる。</summary>
+    /// <summary>全画面表示の間は、待機中・入力中・作業中の姿を隠す。開始・承認待ち・完了は知らせる。</summary>
     private void UpdateSuppression()
     {
         var quiet = !_moment.IsEnabled && _tracker.Overall != Overall.Permission;
@@ -127,7 +162,7 @@ public sealed class PetController
     }
 
     /// <summary>いまの状態に合った姿に落ち着く。</summary>
-    /// <param name="speak">作業中のセリフをすぐに言うか</param>
+    /// <param name="speak">作業中と入力中のセリフをすぐに言うか</param>
     private void Settle(bool speak = true)
     {
         _moment.Stop();
@@ -142,6 +177,20 @@ public sealed class PetController
                 if (speak) Present("working", _tracker.Current, 1, S.WorkingBubbleSeconds);
                 else Rest(1);
                 Restart(_chatter, S.WorkingIntervalSeconds);
+                break;
+            case Overall.Idle when Typing && _typingUnspoken && TypingWait is > 0 and var wait:
+                // 顔だけを先に出し、決めた秒数がたったら話す
+                Rest(S.TypingPeek);
+                Restart(_chatter, wait);
+                break;
+            case Overall.Idle when Typing:
+                if (speak || _typingUnspoken)
+                {
+                    Present("typing", null, S.TypingPeek, S.TypingBubbleSeconds);
+                    _typingUnspoken = false;
+                }
+                else Rest(S.TypingPeek);
+                Restart(_chatter, S.TypingIntervalSeconds);
                 break;
             default:
                 Rest(S.IdlePeek);

@@ -10,10 +10,12 @@ public sealed record Texts
     public static readonly (string Code, string Name)[] Languages = [("ja", "日本語"), ("cn", "简体中文")];
 
     public required string Test { get; init; }
+    public required string TestTyping { get; init; }
     public required string TestStart { get; init; }
     public required string TestPermission { get; init; }
     public required string TestDone { get; init; }
     public required string SampleTitle { get; init; }
+    public required string ReactToTyping { get; init; }
     public required string MoveDisplay { get; init; }
     /// <summary>{0} は番号、{1} は幅、{2} は高さ</summary>
     public required string Display { get; init; }
@@ -30,10 +32,12 @@ public sealed record Texts
     private static readonly Texts Japanese = new()
     {
         Test = "表示を試す",
+        TestTyping = "入力中",
         TestStart = "開始（続けて作業中）",
         TestPermission = "承認待ち",
         TestDone = "完了",
         SampleTitle = "タイトルの例",
+        ReactToTyping = "入力中の文字に反応させる",
         MoveDisplay = "ディスプレイ移動",
         Display = "ディスプレイ {0}（{1}×{2}）",
         PrimaryDisplay = "ディスプレイ {0}（{1}×{2}、メイン）",
@@ -48,10 +52,12 @@ public sealed record Texts
     private static readonly Texts Chinese = new()
     {
         Test = "预览效果",
+        TestTyping = "输入中",
         TestStart = "开始（随后进入工作中）",
         TestPermission = "等待批准",
         TestDone = "完成",
         SampleTitle = "标题示例",
+        ReactToTyping = "对输入中的文字作出反应",
         MoveDisplay = "移动到显示器",
         Display = "显示器 {0}（{1}×{2}）",
         PrimaryDisplay = "显示器 {0}（{1}×{2}，主显示器）",

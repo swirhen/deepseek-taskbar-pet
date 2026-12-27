@@ -28,7 +28,7 @@ internal static class Native
     private const int ExStyle = -20, Style = -16;
     private const long Caption = 0xC00000;
     private const long Transparent = 0x20, ToolWindow = 0x80, NoActivate = 0x08000000;
-    private const uint NoSize = 0x1, NoActivateFlag = 0x10;
+    private const uint NoSize = 0x1, NoActivateFlag = 0x10, QueryLimitedInformation = 0x1000;
     private static readonly IntPtr TopMost = new(-1);
 
     [StructLayout(LayoutKind.Sequential)]
@@ -69,12 +69,52 @@ internal static class Native
         return name.ToString() is not ("WorkerW" or "Progman");
     }
 
+    /// <summary>クラス名と、実行ファイルのパスに含まれる文字列で、見えているウインドウを探す。</summary>
+    public static List<IntPtr> FindWindows(string className, string pathPart)
+    {
+        var found = new List<IntPtr>();
+        EnumWindows((window, _) =>
+        {
+            var name = new System.Text.StringBuilder(64);
+            GetClassName(window, name, name.Capacity);
+            if (IsWindowVisible(window) && name.ToString() == className
+                && PathOf(window).Contains(pathPart, StringComparison.OrdinalIgnoreCase)) found.Add(window);
+            return true;
+        }, IntPtr.Zero);
+        return found;
+    }
+
+    private static string PathOf(IntPtr window)
+    {
+        GetWindowThreadProcessId(window, out var id);
+        var process = OpenProcess(QueryLimitedInformation, false, id);
+        if (process == IntPtr.Zero) return "";
+        var path = new System.Text.StringBuilder(1024);
+        var length = path.Capacity;
+        var ok = QueryFullProcessImageName(process, 0, path, ref length);
+        CloseHandle(process);
+        return ok ? path.ToString() : "";
+    }
+
     public static Point Cursor => GetCursorPos(out var p) ? p : default;
 
     [DllImport("user32.dll")]
     internal static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")]
     internal static extern bool SetForegroundWindow(IntPtr hwnd);
+    private delegate bool WindowCallback(IntPtr hwnd, IntPtr parameter);
+    [DllImport("user32.dll")]
+    private static extern bool EnumWindows(WindowCallback callback, IntPtr parameter);
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr OpenProcess(uint access, bool inherit, uint processId);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "QueryFullProcessImageNameW")]
+    private static extern bool QueryFullProcessImageName(IntPtr process, uint flags, System.Text.StringBuilder path, ref int length);
+    [DllImport("kernel32.dll")]
+    private static extern bool CloseHandle(IntPtr handle);
     [DllImport("user32.dll")]
     private static extern IntPtr GetShellWindow();
     [DllImport("user32.dll")]

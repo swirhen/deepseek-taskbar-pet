@@ -47,6 +47,7 @@ public static class Program
             tray.ContextMenuStrip = BuildMenu(app, store, pet);
             var petMenu = BuildMenu(app, store, pet);
             pet.MenuRequested += handle => ShowMenu(petMenu, handle);
+            _ = new ComposerWatcher(() => store.Current.WatchesTyping, typing => app.Dispatcher.BeginInvoke(() => pet.SetTyping(typing)));
             app.Run();
         }
         tray.Visible = false;
@@ -60,6 +61,14 @@ public static class Program
         var displays = new Forms.ToolStripMenuItem();
         KeepOnScreen(displays);
         menu.Opening += (_, _) => FillDisplays(displays, store, pet);
+        var typing = new Forms.ToolStripMenuItem();
+        typing.Click += (_, _) => pet.ToggleTyping();
+        menu.Opening += (_, _) =>
+        {
+            typing.Checked = store.Current.WatchesTyping;
+            // 間隔が 0 の間は、ここで切り替えても反応しない
+            typing.Enabled = store.Current.TypingIntervalSeconds > 0;
+        };
 
         void Fill()
         {
@@ -68,6 +77,7 @@ public static class Program
 
             menu.Items.Clear();
             var test = new Forms.ToolStripMenuItem(texts.Test);
+            test.DropDownItems.Add(texts.TestTyping, null, (_, _) => pet.TryTyping());
             test.DropDownItems.Add(texts.TestStart, null, (_, _) => Send("UserPromptSubmit"));
             test.DropDownItems.Add(texts.TestPermission, null, (_, _) => Send("PermissionRequest"));
             test.DropDownItems.Add(texts.TestDone, null, (_, _) => Send("Stop"));
@@ -76,6 +86,9 @@ public static class Program
 
             displays.Text = texts.MoveDisplay;
             menu.Items.Add(displays);
+
+            typing.Text = texts.ReactToTyping;
+            menu.Items.Add(typing);
 
             var languages = new Forms.ToolStripMenuItem(Texts.LanguageMenu);
             foreach (var (code, name) in Texts.Languages)

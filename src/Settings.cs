@@ -19,8 +19,19 @@ public sealed class Settings
     public double ClickSeconds { get; set; } = 5;
     public double WorkingIntervalSeconds { get; set; } = 45;
     public double WorkingBubbleSeconds { get; set; } = 6;
+    /// <summary>入力中の文字に反応させるか。</summary>
+    public bool TypingEnabled { get; set; } = true;
+    /// <summary>入力中になってから、最初のセリフを言うまでの秒数。</summary>
+    public double TypingDelaySeconds { get; set; } = 6;
+    /// <summary>入力中のセリフを言う間隔。0 なら反応させない。</summary>
+    public double TypingIntervalSeconds { get; set; } = 30;
+    public double TypingBubbleSeconds { get; set; } = 6;
+    public double TypingPeek { get; set; } = 0.72;
     public double StaleMinutes { get; set; } = 60;
     public Dictionary<string, string[]> Lines { get; set; } = [];
+
+    /// <summary>入力中かどうかを調べるか。</summary>
+    public bool WatchesTyping => TypingEnabled && TypingIntervalSeconds > 0;
 
     /// <summary>おかしな値で動かなくならないよう、範囲に収める。</summary>
     public void Normalize()
@@ -34,6 +45,10 @@ public sealed class Settings
         ClickSeconds = Math.Clamp(ClickSeconds, 0.5, 600);
         WorkingIntervalSeconds = Math.Clamp(WorkingIntervalSeconds, 2, 86400);
         WorkingBubbleSeconds = Math.Clamp(WorkingBubbleSeconds, 0.5, 86400);
+        TypingDelaySeconds = Math.Clamp(TypingDelaySeconds, 0, 86400);
+        TypingIntervalSeconds = TypingIntervalSeconds <= 0 ? 0 : Math.Clamp(TypingIntervalSeconds, 2, 86400);
+        TypingBubbleSeconds = Math.Clamp(TypingBubbleSeconds, 0.5, 86400);
+        TypingPeek = Math.Clamp(TypingPeek, 0, 1);
         StaleMinutes = Math.Clamp(StaleMinutes, 1, 1440);
         Lines ??= [];
     }
@@ -56,7 +71,8 @@ public sealed class SettingsStore
     private static readonly string[] SharedKeys =
     [
         "port", "height", "rightMargin", "monitor", "idlePeek", "startSeconds", "doneSeconds", "clickSeconds",
-        "workingIntervalSeconds", "workingBubbleSeconds", "staleMinutes",
+        "workingIntervalSeconds", "workingBubbleSeconds", "typingEnabled", "typingDelaySeconds", "typingIntervalSeconds",
+        "typingBubbleSeconds", "typingPeek", "staleMinutes",
     ];
 
     private static readonly string Home = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))!;
@@ -153,6 +169,12 @@ public sealed class SettingsStore
     {
         Current.Monitor = monitor;
         Save("monitor", JsonSerializer.Serialize(monitor));
+    }
+
+    public void SaveTypingEnabled(bool enabled)
+    {
+        Current.TypingEnabled = enabled;
+        Save("typingEnabled", JsonSerializer.Serialize(enabled));
     }
 
     public void SaveRightMargin(double margin)
