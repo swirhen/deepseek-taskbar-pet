@@ -4,6 +4,8 @@
 
 一款 Windows 常驻应用：角色从任务栏探出头来，用对话气泡告诉你 Codex 和 DeepSeek Harness（dsh）的工作状态。平时只露出头顶。可以只用其中一个，也可以两个同时使用。
 
+这是个人制作的非官方应用，与 DeepSeek 和 OpenAI 无关。
+
 | 状态 | Codex 的钩子 | dsh 的触发时机 | 显示 |
 | --- | --- | --- | --- |
 | 待机 | 无 | 无 | 只露出头顶 |
@@ -131,8 +133,8 @@ Codex 的钩子（`curl.exe`）和 dsh 的插件（`dsh\taskbar-pet.mjs`）向 `
 ## 署名
 
 - **角色：** 以 DeepSeek 为原型的二次创作角色“大肥鱼（Big Fat Fish）”，并非 DeepSeek 官方角色
-  - 鲸鱼娘原作：上善无形（[Bilibili](https://space.bilibili.com/4456176)）
-  - 女仆造型二次设计：ZipZipPipe（[Bilibili](https://space.bilibili.com/4168597)），CC BY-NC-SA 4.0
+  - 原作鲸鱼娘“溟月”：上善无形（[Bilibili](https://space.bilibili.com/4456176)），CC BY-NC-SA 4.0（[作者声明](https://www.bilibili.com/opus/1231977657712771073)）
+  - 女仆造型二次设计：ZipZipPipe（[Bilibili](https://space.bilibili.com/4168597)），CC BY-NC-SA 4.0（[作者声明](https://t.bilibili.com/1231980045693616162)）
 - **原图：** 以[“哦鲸鲸……”](https://xn--pssy23gqgbz2d718b.com/works/deepseek202609150035.html)之名流传的同人图，作者不明
 - **加工：** swirhen（去除气泡和背景并放大）
 
@@ -141,7 +143,7 @@ Codex 的钩子（`curl.exe`）和 dsh 的插件（`dsh\taskbar-pet.mjs`）向 `
 ## 许可证
 
 - **程序：** [MIT License](LICENSE)
-- **图片（`assets\pet.png` 和 `assets\pet.ico`）：** [CC BY-NC-SA 4.0](assets/LICENSE)（署名-非商业性使用-相同方式共享 4.0 国际）。沿用其所依据的二次设计的条款。不属于 MIT License 的适用范围。嵌入在应用和安装程序中的图片也一样
+- **图片（`assets\pet.png` 和 `assets\pet.ico`）：** [CC BY-NC-SA 4.0](assets/LICENSE)（署名-非商业性使用-相同方式共享 4.0 国际）。沿用其所依据的原作和二次设计的条款。不属于 MIT License 的适用范围。嵌入在应用和安装程序中的图片也一样
 - **`installer\ChineseSimplified.isl`：** Inno Setup 官方仓库中的文件，遵循其自身的条款
 
 图片的条款如下。
@@ -152,6 +154,6 @@ Codex 的钩子（`curl.exe`）和 dsh 的插件（`dsh\taskbar-pet.mjs`）向 `
 
 署名示例：
 
-> Image from DeepSeek Taskbar Pet, edited by swirhen from a fan art by an unknown artist, based on the whale girl by 上善无形 and the maid design by ZipZipPipe, licensed under CC BY-NC-SA 4.0
+> Image from DeepSeek Taskbar Pet, edited by swirhen from a fan art by an unknown artist, based on the whale girl "溟月" by 上善无形 and the maid design by ZipZipPipe, licensed under CC BY-NC-SA 4.0
 
 应用和安装程序中包含图片，因此原样再分发时也要遵守图片的条款。用于商业用途时，请替换图片。

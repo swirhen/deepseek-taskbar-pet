@@ -4,6 +4,8 @@
 
 Codex と DeepSeek Harness（dsh）の作業の様子を、タスクバーから出てくるキャラクターと吹き出しで知らせる Windows の常駐アプリ。ふだんは頭の先だけを出している。片方だけでも、両方同時でも使える。
 
+個人が作った非公式のアプリで、DeepSeek や OpenAI とは関係がない。
+
 | 状態 | Codex のフック | dsh のきっかけ | 表示 |
 | --- | --- | --- | --- |
 | 待機中 | なし | なし | 頭の先だけを出す |
@@ -131,8 +133,8 @@ Codex のフック（`curl.exe`）と dsh のプラグイン（`dsh\taskbar-pet.
 ## クレジット
 
 - **キャラクター:** DeepSeek をもとにした二次創作の「大肥魚（Big Fat Fish）」。DeepSeek の公式のものではない
-  - クジラ娘の原作: 上善无形（[Bilibili](https://space.bilibili.com/4456176)）
-  - メイド姿の二次設計: ZipZipPipe（[Bilibili](https://space.bilibili.com/4168597)）。CC BY-NC-SA 4.0
+  - 原作のクジラ娘「溟月」: 上善无形（[Bilibili](https://space.bilibili.com/4456176)）。CC BY-NC-SA 4.0（[本人の宣言](https://www.bilibili.com/opus/1231977657712771073)）
+  - メイド姿の二次設計: ZipZipPipe（[Bilibili](https://space.bilibili.com/4168597)）。CC BY-NC-SA 4.0（[本人の宣言](https://t.bilibili.com/1231980045693616162)）
 - **元の絵:** [「哦鲸鲸……」](https://xn--pssy23gqgbz2d718b.com/works/deepseek202609150035.html)として広まっているファンアート。作者は分かっていない
 - **加工:** swirhen（吹き出しと背景を外して拡大）
 
@@ -141,7 +143,7 @@ Codex のフック（`curl.exe`）と dsh のプラグイン（`dsh\taskbar-pet.
 ## ライセンス
 
 - **プログラム:** [MIT License](LICENSE)
-- **画像（`assets\pet.png` と `assets\pet.ico`）:** [CC BY-NC-SA 4.0](assets/LICENSE)（表示 - 非営利 - 継承 4.0 国際）。もとにした二次設計の条件を引き継ぐ。MIT License の対象には含まない。アプリとインストーラーに埋め込まれた画像も同じ
+- **画像（`assets\pet.png` と `assets\pet.ico`）:** [CC BY-NC-SA 4.0](assets/LICENSE)（表示 - 非営利 - 継承 4.0 国際）。もとにした原作と二次設計の条件を引き継ぐ。MIT License の対象には含まない。アプリとインストーラーに埋め込まれた画像も同じ
 - **`installer\ChineseSimplified.isl`:** Inno Setup の配布元のファイルで、その条件に従う
 
 画像の条件は次のとおり。
@@ -152,6 +154,6 @@ Codex のフック（`curl.exe`）と dsh のプラグイン（`dsh\taskbar-pet.
 
 表示の例:
 
-> Image from DeepSeek Taskbar Pet, edited by swirhen from a fan art by an unknown artist, based on the whale girl by 上善无形 and the maid design by ZipZipPipe, licensed under CC BY-NC-SA 4.0
+> Image from DeepSeek Taskbar Pet, edited by swirhen from a fan art by an unknown artist, based on the whale girl "溟月" by 上善无形 and the maid design by ZipZipPipe, licensed under CC BY-NC-SA 4.0
 
 アプリやインストーラーには画像が入っているので、そのまま再配布するときは画像の条件にも従う。商用で使うときは、画像を差し替える。
