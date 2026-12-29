@@ -128,6 +128,30 @@ Codex 的钩子（`curl.exe`）和 dsh 的插件（`dsh\taskbar-pet.mjs`）向 `
 - 不显示子代理的开始和完成。子代理的等待批准会作为父会话的等待批准显示。
 - 已在 dsh 0.3.0-rc.4 和 0.4.0-alpha.1 的 headless 配置中确认可以运行。
 
+## 署名
+
+- **角色：** 以 DeepSeek 为原型的二次创作角色“大肥鱼（Big Fat Fish）”，并非 DeepSeek 官方角色
+  - 鲸鱼娘原作：上善无形（[Bilibili](https://space.bilibili.com/4456176)）
+  - 女仆造型二次设计：ZipZipPipe（[Bilibili](https://space.bilibili.com/4168597)），CC BY-NC-SA 4.0
+- **原图：** 以[“哦鲸鲸……”](https://xn--pssy23gqgbz2d718b.com/works/deepseek202609150035.html)之名流传的同人图，作者不明
+- **加工：** swirhen（去除气泡和背景并放大）
+
+角色和原图的权利归各自的作者所有。如果你知道原图的作者，或者你是作者并认为不宜使用，请通过 [Issues](https://github.com/swirhen/deepseek-taskbar-pet/issues) 告知。我会更正署名或更换图片。
+
 ## 许可证
 
-[MIT License](LICENSE)。`installer\ChineseSimplified.isl` 是 Inno Setup 官方仓库中的文件，遵循其自身的条款。
+- **程序：** [MIT License](LICENSE)
+- **图片（`assets\pet.png` 和 `assets\pet.ico`）：** [CC BY-NC-SA 4.0](assets/LICENSE)（署名-非商业性使用-相同方式共享 4.0 国际）。沿用其所依据的二次设计的条款。不属于 MIT License 的适用范围。嵌入在应用和安装程序中的图片也一样
+- **`installer\ChineseSimplified.isl`：** Inno Setup 官方仓库中的文件，遵循其自身的条款
+
+图片的条款如下。
+
+- **署名：** 使用时，请注明上面的署名并附上[许可证](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)的链接。如果修改了图片，也请说明
+- **非商业性使用：** 不得用于商业目的
+- **相同方式共享：** 分发修改后的图片时，必须同样采用 CC BY-NC-SA 4.0
+
+署名示例：
+
+> Image from DeepSeek Taskbar Pet, edited by swirhen from a fan art by an unknown artist, based on the whale girl by 上善无形 and the maid design by ZipZipPipe, licensed under CC BY-NC-SA 4.0
+
+应用和安装程序中包含图片，因此原样再分发时也要遵守图片的条款。用于商业用途时，请替换图片。

@@ -128,6 +128,30 @@ Codex のフック（`curl.exe`）と dsh のプラグイン（`dsh\taskbar-pet.
 - 子エージェントの開始と完了は表示しない。子エージェントの承認待ちは、親のスレッドの承認待ちとして表示する。
 - dsh 0.3.0-rc.4 と 0.4.0-alpha.1 の headless プロファイルで動作を確かめた。
 
+## クレジット
+
+- **キャラクター:** DeepSeek をもとにした二次創作の「大肥魚（Big Fat Fish）」。DeepSeek の公式のものではない
+  - クジラ娘の原作: 上善无形（[Bilibili](https://space.bilibili.com/4456176)）
+  - メイド姿の二次設計: ZipZipPipe（[Bilibili](https://space.bilibili.com/4168597)）。CC BY-NC-SA 4.0
+- **元の絵:** [「哦鲸鲸……」](https://xn--pssy23gqgbz2d718b.com/works/deepseek202609150035.html)として広まっているファンアート。作者は分かっていない
+- **加工:** swirhen（吹き出しと背景を外して拡大）
+
+キャラクターと元の絵の権利は、それぞれの作者にある。元の絵の作者が分かる場合や、作者の方で掲載に問題がある場合は、[Issues](https://github.com/swirhen/deepseek-taskbar-pet/issues) で知らせてほしい。表記を直すか、画像を差し替える。
+
 ## ライセンス
 
-[MIT License](LICENSE)。`installer\ChineseSimplified.isl` は Inno Setup の配布元のファイルで、その条件に従う。
+- **プログラム:** [MIT License](LICENSE)
+- **画像（`assets\pet.png` と `assets\pet.ico`）:** [CC BY-NC-SA 4.0](assets/LICENSE)（表示 - 非営利 - 継承 4.0 国際）。もとにした二次設計の条件を引き継ぐ。MIT License の対象には含まない。アプリとインストーラーに埋め込まれた画像も同じ
+- **`installer\ChineseSimplified.isl`:** Inno Setup の配布元のファイルで、その条件に従う
+
+画像の条件は次のとおり。
+
+- **表示:** 使うときは、上のクレジットと[ライセンス](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja)へのリンクを示す。画像を変更したときは、そのことも書く
+- **非営利:** 営利目的には使えない
+- **継承:** 改変した画像を配布するときは、同じ CC BY-NC-SA 4.0 にする
+
+表示の例:
+
+> Image from DeepSeek Taskbar Pet, edited by swirhen from a fan art by an unknown artist, based on the whale girl by 上善无形 and the maid design by ZipZipPipe, licensed under CC BY-NC-SA 4.0
+
+アプリやインストーラーには画像が入っているので、そのまま再配布するときは画像の条件にも従う。商用で使うときは、画像を差し替える。
